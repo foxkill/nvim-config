@@ -46,7 +46,7 @@ require("lazy").setup({
         configs.setup({
             -- Text objects
             ensure_installed = { "lua", "vim", "markdown", "php", "typescript"}, -- whatever you need
-            highlight = { enable = true },
+            highlight = { enable = false },
             indent    = { enable = true },
 
             textobjects = {
@@ -58,11 +58,32 @@ require("lazy").setup({
                         ["if"] = "@function.inner",
                         ["ac"] = "@class.outer",
                         ["ic"] = "@class.inner",
+                        ["ai"] = "@conditional.outer",
+                        ["ii"] = "@conditional.inner",
+                        ["al"] = "@loop.outer",
+                        ["il"] = "@loop.inner",
+                        ["am"] = "@call.outer",
+                        ["im"] = "@call.inner",
+                        ["ab"] = "@block.outer",
+                        ["ib"] = "@block.inner",
+                        ["aa"] = "@parameter.outer",
+                        ["ia"] = "@parameter.inner",
                     },
                 },
-            },
-        })
-    end
+                move = {
+                   enable = true,
+                   goto_next_start = {
+                      ["öf"] = "@function.outer",
+                      ["öc"] = "@class.outer",
+                   },
+                   goto_next_end = {
+                      ["äf"] = "@function.outer",
+                      ["öc"] = "@class.outer",
+                   }
+                }
+            }
+    	})
+	end
   },
   -- Surround
   {
